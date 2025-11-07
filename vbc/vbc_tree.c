@@ -38,10 +38,12 @@ int prasin(char *str)
     i = 0;
     m = 0;
     n = strlen(str);
+    if (str[0] != '(' && !isdigit(str[0]))
+        return (unexpected_char(str[0]),1);
     while (str[i])
     {
         if (!ft_pf(str[i]) && !isdigit(str[i]) && str[i] != '(' && str[i] != ')')
-            return (unexpected_char('\0'),1);
+            return (unexpected_char(str[i]),1);
         else if (i + 1 < n && ft_pf(str[i]) && ft_pf(str[i + 1]))
             return (unexpected_char(str[i + 1]),1);
         else if (i + 1 < n && ft_pf(str[i]) &&  str[i + 1] == ')')
@@ -53,21 +55,18 @@ int prasin(char *str)
             return (unexpected_char(str[i + 1]),1);
         else if (i + 1 < n && isdigit(str[i]) && (isdigit(str[i + 1]) || str[i + 1] == '('))
             return (unexpected_char(str[i + 1]),1);
-        else if (ft_pf(str[i]) && str[i + 1] == '\0')
-            return (unexpected_char(str[i]),1);
         else if (str[i] == '(')
             m++;
         else if (str[i] == ')')
             m--;
         i++;
     }
-    if (m != 0)
-    {
-        if(m > 0)
-            return (unexpected_char('('),1);
-        else
-            return (unexpected_char(')'),1);
-    }
+    if (ft_pf(str[n - 1]))
+        return (unexpected_char('\0'),1);
+    if(m > 0)
+        return (unexpected_char('('),1);
+    else if (m < 0)
+        return (unexpected_char(')'),1);
     return (0);
 }
 
@@ -193,6 +192,6 @@ int main (int argc, char** argv)
     if (prasin(argv[1]))
         return (1);
     t = parse_expr(argv[1], &i);
-    printf("parse_expr = %d\n", t);
+    printf("%d\n", t);
     return (0);
 }
