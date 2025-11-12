@@ -1,10 +1,10 @@
 #include <stdio.h>
-#include <malloc.h>
 #include <ctype.h>
-
 #include <stdlib.h>
 #include <string.h>
-#include <stddef.h>
+
+// #include <malloc.h>
+// #include <stddef.h>
 
 typedef struct node
 {
@@ -44,10 +44,10 @@ int prasin(char *str)
     {
         if (!ft_pf(str[i]) && !isdigit(str[i]) && str[i] != '(' && str[i] != ')')
             return (unexpected_char(str[i]),1);
-        else if (i + 1 < n && ft_pf(str[i]) && ft_pf(str[i + 1]))
+        else if (i + 1 < n && ft_pf(str[i]) && f(t_pf(str[i + 1]) || str[i + 1] == ')'))
             return (unexpected_char(str[i + 1]),1);
-        else if (i + 1 < n && ft_pf(str[i]) &&  str[i + 1] == ')')
-            return (unexpected_char(str[i + 1]),1);
+        // else if (i + 1 < n && ft_pf(str[i]) &&  str[i + 1] == ')')
+        //     return (unexpected_char(str[i + 1]),1);
         else if (i + 1 < n && str[i] == '(' && ft_pf(str[i + 1]))
             return (unexpected_char(str[i + 1]),1);
         else if (i + 1 < n && ((str[i] == ')' && str[i + 1] == '(')
